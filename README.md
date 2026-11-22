@@ -7,6 +7,8 @@ script that copies the package into a repo and fails the build if the copy ever 
 This is a derivative of [picomatch](https://github.com/micromatch/picomatch) (MIT, Jon Schlinkert).
 Not affiliated with it.
 
+Write-up: [Patching a ReDoS in picomatch without forking the world](https://unlicensedthought.com/writing/patching-a-redos-in-picomatch-without-forking-the-world/)
+
 ## The problem
 
 picomatch is a glob matcher that sits under vite, vitest, tinyglobby, fdir and many other build tools.
