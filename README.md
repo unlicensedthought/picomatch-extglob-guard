@@ -26,7 +26,8 @@ git clone https://github.com/unlicensedthought/picomatch-extglob-guard
 cd picomatch-extglob-guard
 
 # copy it into your repo, with a .source stamp
-node scripts/vendor.mjs sync /path/to/your/repo
+(cd tools/pmguard && go build -o pmguard .)   # Go 1.22+
+tools/pmguard/pmguard sync /path/to/your/repo
 
 # in your package.json
 #   "devDependencies": { "picomatch": "file:./vendor/picomatch-extglob-guard" },
@@ -34,7 +35,7 @@ node scripts/vendor.mjs sync /path/to/your/repo
 npm install && npm ls picomatch
 
 # in your CI / verify step
-node /path/to/picomatch-extglob-guard/scripts/vendor.mjs check /path/to/your/repo
+/path/to/picomatch-extglob-guard/tools/pmguard/pmguard check /path/to/your/repo   # run from the package root
 ```
 
 The `$picomatch` form matters: a plain `file:` override can make npm loop on packages that list
@@ -49,7 +50,7 @@ picomatch as a peer. For pnpm use `pnpm.overrides` and check with `pnpm why pico
   overwrite a directory that has no stamp.
 - `check` exits 1 when the vendored tree differs from its stamp (one changed byte, an extra file, a
   missing file), or when the stamp does not match this package's own tree (a forged or stale stamp), or
-  when nothing is vendored. It also runs `scripts/upstream-check.mjs`, which asks OSV and the npm
+  when nothing is vendored. It also runs `pmguard upstream-check`, which asks OSV and the npm
   registry whether a fixed picomatch exists. Exit 10 there means "drop the guard".
   If that lookup cannot run, `check` warns and passes; `--strict-upstream` makes it fail.
   `--offline` skips it. Exit 2 is usage or environment.

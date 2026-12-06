@@ -6,11 +6,10 @@
   "author": "Adam Scheurer",
   "repository": "github:unlicensedthought/picomatch-extglob-guard",
   "main": "index.js",
-  "files": ["index.js", "posix.js", "lib", "scripts", "LICENSE", "LICENSE-picomatch", "NOTICE"],
+  "files": ["index.js", "posix.js", "lib", "LICENSE", "LICENSE-picomatch", "NOTICE"],
   "engines": { "node": ">=18" },
   "scripts": {
-    "test": "node --test test/*.test.cjs",
-    "upstream-check": "node scripts/upstream-check.mjs"
+    "test": "node --test test/*.test.cjs"
   },
   "upstream": {
     "package": "picomatch",
